@@ -71,4 +71,12 @@ private:
   // FrogPilot variables
   void showEvent(QShowEvent *event);
   void updateToggles();
+
+  QColor sidebarColor1;
+  QColor sidebarColor2;
+  QColor sidebarColor3;
+
+  QSharedPointer<QMovie> flag_gif;
+  QSharedPointer<QMovie> home_gif;
+  QSharedPointer<QMovie> settings_gif;
 };
