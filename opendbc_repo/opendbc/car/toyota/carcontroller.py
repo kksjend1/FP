@@ -182,7 +182,7 @@ class CarController(CarControllerBase):
     # *** gas and brake ***
 
     # on entering standstill, send standstill request
-    if CS.out.standstill and not self.last_standstill and (self.CP.carFingerprint not in NO_STOP_TIMER_CAR):
+    if CS.out.standstill and not self.last_standstill and not (self.CP.carFingerprint in NO_STOP_TIMER_CAR or frogpilot_toggles.sng_hack):
       self.standstill_req = True
     if CS.pcm_acc_status != 8:
       # pcm entered standstill or it's disabled
