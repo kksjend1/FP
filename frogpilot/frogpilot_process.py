@@ -101,12 +101,12 @@ def frogpilot_thread():
   theme_manager = ThemeManager(params, params_memory)
   thread_manager = ThreadManager()
 
+  frogpilot_toggles = frogpilot_variables.frogpilot_toggles
+
   run_update_checks = False
   started_previously = False
   time_validated = False
   toggles_updated = False
-
-  frogpilot_toggles = frogpilot_variables.frogpilot_toggles
 
   toggles_last_updated = datetime.datetime.now(datetime.timezone.utc)
 
@@ -139,6 +139,7 @@ def frogpilot_thread():
       frogpilot_tracking.update(now, time_validated, sm, frogpilot_toggles)
     elif not started:
       frogpilot_plan_send = messaging.new_message("frogpilotPlan")
+      frogpilot_plan_send.frogpilotPlan.frogpilotToggles = json.dumps(vars(frogpilot_toggles))
       frogpilot_plan_send.frogpilotPlan.themeUpdated = theme_manager.theme_updated
       frogpilot_plan_send.frogpilotPlan.togglesUpdated = toggles_updated
       pm.send("frogpilotPlan", frogpilot_plan_send)
