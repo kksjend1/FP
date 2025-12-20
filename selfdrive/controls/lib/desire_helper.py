@@ -68,11 +68,6 @@ class DesireHelper:
         self.lane_change_state = LaneChangeState.preLaneChange
         self.lane_change_ll_prob = 1.0
 
-        # FrogPilot variables
-        self.lane_change_completed = False
-
-        self.lane_change_wait_timer = 0.0
-
       # LaneChangeState.preLaneChange
       elif self.lane_change_state == LaneChangeState.preLaneChange:
         # Set lane change direction
@@ -154,3 +149,9 @@ class DesireHelper:
         self.keep_pulse_timer = 0.0
       elif self.desire in (log.Desire.keepLeft, log.Desire.keepRight):
         self.desire = log.Desire.none
+
+    # FrogPilot variables
+    if not one_blinker:
+      self.lane_change_completed = False
+
+      self.lane_change_wait_timer = 0.0
