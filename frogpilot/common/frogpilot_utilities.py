@@ -94,17 +94,17 @@ def calculate_lane_width(lane_line1, lane_line2, road_edge=None):
   lane_line2_x = np.asarray(lane_line2.x)
   lane_line2_y = np.asarray(lane_line2.y)
 
-  lane_y_interp = np.interp(lane_line1_x, lane_line2_x, lane_line2_y)
-  distance_to_lane = np.median(np.abs(lane_line1_y - lane_y_interp))
+  lane_y_interp = np.interp(lane_line2_x, lane_line1_x, lane_line1_y)
+  distance_to_lane = np.median(np.abs(lane_line2_y - lane_y_interp))
 
   if road_edge is not None:
-    edge_line_x = np.asarray(road_edge.x)
-    edge_line_y = np.asarray(road_edge.y)
+    road_edge_line_x = np.asarray(road_edge.x)
+    road_edge_line_y = np.asarray(road_edge.y)
 
-    edge_y_interp = np.interp(lane_line1_x, edge_line_x, edge_line_y)
-    distance_to_edge = np.median(np.abs(lane_line1_y - edge_y_interp))
+    road_edge_y_interp = np.interp(lane_line2_x, road_edge_line_x, road_edge_line_y)
+    distance_to_road_edge = np.median(np.abs(lane_line2_y - road_edge_y_interp))
 
-    if distance_to_edge < distance_to_lane:
+    if distance_to_road_edge < distance_to_lane:
       return 0.0
 
   return float(distance_to_lane)
